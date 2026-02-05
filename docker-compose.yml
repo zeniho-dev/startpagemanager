@@ -1,0 +1,21 @@
+version: '3.8'
+
+services:
+  tabos:
+    build: .
+    ports:
+      - "3000:3000"
+    environment:
+      - DATABASE_URL=sqlite:/app/data/tabos.db
+      - JWT_SECRET=${JWT_SECRET:-change-me-in-production}
+      - GOOGLE_CLIENT_ID=${GOOGLE_CLIENT_ID}
+      - GOOGLE_CLIENT_SECRET=${GOOGLE_CLIENT_SECRET}
+      - GOOGLE_REDIRECT_URI=${GOOGLE_REDIRECT_URI:-http://localhost:3000/auth/google/callback}
+      - FRONTEND_URL=${FRONTEND_URL:-http://localhost:3000}
+      - RUST_LOG=info
+    volumes:
+      - tabos-data:/app/data
+    restart: unless-stopped
+
+volumes:
+  tabos-data:

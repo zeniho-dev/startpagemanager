@@ -1,0 +1,1 @@
+export { BookmarkCard } from './BookmarkCard';
